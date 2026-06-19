@@ -1,0 +1,1656 @@
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+<!-- MAIN APP WRAPPER -->
+<main class="flex-grow py-8 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+    <!-- HEADER -->
+    <div class="text-center mb-8">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center justify-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-brand-600"></i>
+            AI协同设计调查问卷
+        </h1>
+        <p class="mt-2 text-sm text-slate-500 max-w-md mx-auto">
+            了解生成式AI在您的创作实践、协同决策中的应用特征与体验
+        </p>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div id="progress-wrapper" class="bg-white rounded-2xl border border-slate-100 p-4 mb-6 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+            <span id="step-badge" class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                步骤 1 / 6
+            </span>
+            <span id="step-title" class="text-xs font-semibold text-slate-500">
+                第一部分：基本信息
+            </span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div id="progress-indicator" class="bg-brand-600 h-full w-1/6 transition-all duration-300 ease-out"></div>
+        </div>
+    </div>
+
+    <!-- FORM CONTAINER -->
+    <form id="survey-form" class="space-y-6" onsubmit="return false;">
+        
+        <!-- STEP 1: 基本信息 -->
+        <div id="step-1" class="step-transition bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center pb-3 border-b border-slate-100">
+                    <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center mr-3 font-semibold text-sm">01</span>
+                    第一部分：基本信息
+                </h2>
+                <p class="mt-2 text-xs text-slate-400">请协助我们填写您的基本专业属性，这将用于交叉维度统计分析。</p>
+            </div>
+
+            <!-- Q1 -->
+            <div class="space-y-3" id="group-q1_1">
+                <label class="block text-slate-700 font-semibold text-sm">1. 您的专业是： <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_1" value="A" required onclick="toggleOtherInput('q1_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">环境设计（室内方向）</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_1" value="B" onclick="toggleOtherInput('q1_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">环境设计（景观方向）</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_1" value="C" onclick="toggleOtherInput('q1_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">视觉传达设计</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_1" value="D" onclick="toggleOtherInput('q1_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">数字媒体艺术</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="radio" name="q1_1" value="E" onclick="toggleOtherInput('q1_1_other', true)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">其他（请注明）</span>
+                    </label>
+                </div>
+                <div id="q1_1_other_container" class="hidden mt-2">
+                    <input type="text" id="q1_1_other" name="q1_1_other" placeholder="请在此注明您的专业" class="w-full bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-brand-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="space-y-3" id="group-q1_2">
+                <label class="block text-slate-700 font-semibold text-sm">2. 您使用生成式 AI 辅助设计的时间有多长？ <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_2" value="A" required class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">少于3个月</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_2" value="B" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">3 - 6个月</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_2" value="C" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">6个月 - 1年</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q1_2" value="D" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">1 - 2年</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="radio" name="q1_2" value="E" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">2年以上</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="space-y-3" id="group-q1_3">
+                <label class="block text-slate-700 font-semibold text-sm">3. 在本次课程项目中，您主要使用过哪些 AI 工具？（可多选） <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">ChatGPT / Claude / Gemini</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">DeepSeek</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">Kimi / 豆包</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">Midjourney</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">Stable Diffusion (SD)</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">即梦 / 腾讯混元</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">Runway / Luma / Pika</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q1_3" value="H" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">Kling (可灵)</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q1_3" value="I" onclick="toggleOtherInput('q1_3_other', this.checked)" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">其他（请注明）</span>
+                    </label>
+                </div>
+                <div id="q1_3_other_container" class="hidden mt-2">
+                    <input type="text" id="q1_3_other" name="q1_3_other" placeholder="请注明其他使用的AI工具" class="w-full bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-brand-500 outline-none">
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: AI 参与设计过程 -->
+        <div id="step-2" class="step-transition hidden bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center pb-3 border-b border-slate-100">
+                    <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center mr-3 font-semibold text-sm">02</span>
+                    第二部分：AI 参与设计过程
+                </h2>
+                <p class="mt-2 text-xs text-slate-400">请根据本次课程项目的实际情况，对 AI 在各个环节的参与程度进行评分（1为完全未参与，5为高度参与）。</p>
+            </div>
+
+            <div class="overflow-x-auto custom-scrollbar border border-slate-100 rounded-xl">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+                            <th class="p-4 font-semibold min-w-[280px]">工作环节</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">1</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">2</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">3</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">4</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">5</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <!-- Matrix Row 1 -->
+                        <tr id="row-q2_1" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我理解问题与用户需求（调研分析）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_1" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_1" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_1" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_1" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_1" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <!-- Matrix Row 2 -->
+                        <tr id="row-q2_2" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我发现设计机会与潜在问题（定义问题）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_2" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_2" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_2" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_2" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_2" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <!-- Matrix Row 3 -->
+                        <tr id="row-q2_3" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我明确设计目标（确立策略）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_3" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_3" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_3" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_3" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_3" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <!-- Matrix Row 4 -->
+                        <tr id="row-q2_4" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我产生新的设计想法（头脑风暴）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_4" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_4" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_4" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_4" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_4" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <!-- Matrix Row 5 -->
+                        <tr id="row-q2_5" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我扩展设计方案的可能性（方案发散）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_5" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_5" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_5" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_5" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_5" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <!-- Matrix Row 6 -->
+                        <tr id="row-q2_6" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我进行方案推演与验证（可行性分析）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_6" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_6" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_6" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_6" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_6" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <!-- Matrix Row 7 -->
+                        <tr id="row-q2_7" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我发现方案中的问题（纠错优化）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_7" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_7" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_7" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_7" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_7" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <!-- Matrix Row 8 -->
+                        <tr id="row-q2_8" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我进行设计表达与成果呈现（渲染排版）</td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_8" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_8" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_8" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_8" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q2_8" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- STEP 3: 人机协同决策机制 -->
+        <div id="step-3" class="step-transition hidden bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center pb-3 border-b border-slate-100">
+                    <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center mr-3 font-semibold text-sm">03</span>
+                    第三部分：人机协同决策机制
+                </h2>
+                <p class="mt-2 text-xs text-slate-400">请分析您和AI在创意决策、意见分歧时的冲突解决策略。</p>
+            </div>
+
+            <!-- Q1 -->
+            <div class="space-y-3" id="group-q3_1">
+                <label class="block text-slate-700 font-semibold text-sm">1. 项目过程中，哪种因素最容易改变你的创作方向？ <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_1" value="A" required onclick="toggleOtherInput('q3_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">外部反馈（用户/客户/受众）</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_1" value="B" onclick="toggleOtherInput('q3_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">资源或条件变化</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_1" value="C" onclick="toggleOtherInput('q3_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">AI建议</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_1" value="D" onclick="toggleOtherInput('q3_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">教师意见</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_1" value="E" onclick="toggleOtherInput('q3_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">小组讨论</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_1" value="F" onclick="toggleOtherInput('q3_1_other', false)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">案例启发</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="radio" name="q3_1" value="G" onclick="toggleOtherInput('q3_1_other', true)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">其他（请注明）</span>
+                    </label>
+                </div>
+                <div id="q3_1_other_container" class="hidden mt-2">
+                    <input type="text" id="q3_1_other" name="q3_1_other" placeholder="请注明其他影响因素" class="w-full bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-brand-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="space-y-3" id="group-q3_2">
+                <label class="block text-slate-700 font-semibold text-sm">2. 当AI建议与你原有想法不一致时，你通常会： <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_2" value="A" required class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">优先采用AI建议</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_2" value="B" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">参考AI建议后自行判断</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_2" value="C" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">与小组讨论后决定</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_2" value="D" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">优先坚持自己的判断</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="radio" name="q3_2" value="E" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">视情况而定</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="space-y-3" id="group-q3_3">
+                <label class="block text-slate-700 font-semibold text-sm">3. 当AI建议与真实调研结果发生冲突时，你通常会： <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_3" value="A" required class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">优先相信调研结果</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_3" value="B" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">优先相信AI建议</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_3" value="C" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">重新收集资料</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_3" value="D" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">综合判断后决定</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="space-y-3" id="group-q3_4">
+                <label class="block text-slate-700 font-semibold text-sm">4. 在本项目中，最重要的一次设计转折来源于： <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_4" value="A" required onclick="handleQ4Selection(this)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">外部反馈</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_4" value="B" onclick="handleQ4Selection(this)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">创作材料、工具与条件变化</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all border-brand-200 bg-brand-50/20">
+                        <input type="radio" name="q3_4" value="C" onclick="handleQ4Selection(this)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700 font-medium text-brand-700">AI 建议（展开细化选项）</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_4" value="D" onclick="handleQ4Selection(this)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">教师点评</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_4" value="E" onclick="handleQ4Selection(this)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">小组讨论</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q3_4" value="F" onclick="handleQ4Selection(this)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">制作与表达过程</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="radio" name="q3_4" value="G" onclick="handleQ4Selection(this)" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">其他（请注明）</span>
+                    </label>
+                </div>
+                <div id="q3_4_other_container" class="hidden mt-2">
+                    <input type="text" id="q3_4_other" name="q3_4_other" placeholder="请注明其他设计转折来源" class="w-full bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-brand-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Q5 (CONDITIONAL ON Q4_C) -->
+            <div id="q3_5_wrapper" class="hidden border-l-4 border-brand-500 pl-4 py-1 mt-4 space-y-3 transition-all duration-300 ease-in-out">
+                <label class="block text-slate-700 font-semibold text-sm">5. AI 在该次设计转折中的主要作用是：（可多选） <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q3_5" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">提供新思路</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q3_5" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">推翻原方案</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q3_5" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">验证原方案</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q3_5" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">发现问题</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q3_5" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">提供案例参考</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q3_5" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">提高效率</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q3_5" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">没有明显帮助</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4: AI协同设计体验 -->
+        <div id="step-4" class="step-transition hidden bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center pb-3 border-b border-slate-100">
+                    <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center mr-3 font-semibold text-sm">04</span>
+                    第四部分：AI协同设计体验
+                </h2>
+                <p class="mt-2 text-xs text-slate-400">请根据您在本次课程项目中的真实体验进行评分（1为非常不同意，5为非常同意）。</p>
+            </div>
+
+            <div class="overflow-x-auto custom-scrollbar border border-slate-100 rounded-xl">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-100 text-slate-500 text-xs uppercase tracking-wider">
+                            <th class="p-4 font-semibold min-w-[280px]">体验维度评价</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">1</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">2</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">3</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">4</th>
+                            <th class="p-4 text-center font-semibold w-[75px]">5</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+                        <tr id="row-q4_1" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 提高了我的设计效率</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_1" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_1" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_1" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_1" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_1" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_2" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我发现新的设计可能性</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_2" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_2" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_2" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_2" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_2" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_3" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我形成更完整的设计方案</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_3" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_3" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_3" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_3" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_3" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_4" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 帮助我突破原有思维惯性</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_4" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_4" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_4" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_4" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_4" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_5" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 增强了我的设计信心</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_5" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_5" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_5" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_5" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_5" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_6" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 提高了我的学习主动性</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_6" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_6" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_6" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_6" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_6" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_7" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 让我减少了独立思考</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_7" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_7" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_7" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_7" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_7" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_8" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 让我更依赖现成答案</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_8" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_8" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_8" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_8" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_8" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_9" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 生成内容经常脱离真实情境</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_9" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_9" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_9" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_9" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_9" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                        <tr id="row-q4_10" class="hover:bg-slate-50/50 transition-colors">
+                            <td class="p-4 font-medium">AI 在表达阶段的帮助大于设计阶段</td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_10" value="1" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_10" value="2" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_10" value="3" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_10" value="4" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                            <td class="p-4 text-center"><input type="radio" name="q4_10" value="5" class="h-4 w-4 text-brand-600 border-slate-300"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- STEP 5: AI适用边界认知 -->
+        <div id="step-5" class="step-transition hidden bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center pb-3 border-b border-slate-100">
+                    <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center mr-3 font-semibold text-sm">05</span>
+                    第五部分：AI适用边界认知
+                </h2>
+                <p class="mt-2 text-xs text-slate-400">请研判在您的专业视野下，AI在不同创作节点上的能力局限和红线。</p>
+            </div>
+
+            <!-- Q1 -->
+            <div class="space-y-3" id="group-q5_1">
+                <label class="block text-slate-700 font-semibold text-sm">1. 您认为 AI 最适合参与哪类设计工作？ <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_1" value="A" required class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">信息收集与整理</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_1" value="B" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">用户需求分析</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_1" value="C" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">创意生成与发散</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_1" value="D" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">方案推演与验证</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_1" value="E" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">设计表达与成果呈现</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_1" value="F" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">方案评价与反馈</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="space-y-3" id="group-q5_2">
+                <label class="block text-slate-700 font-semibold text-sm">2. 您认为 AI 最不适合主导哪类设计工作？ <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_2" value="A" required class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">用户理解与共情</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_2" value="B" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">核心问题发现</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_2" value="C" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">核心创意生成</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_2" value="D" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">审美与价值判断</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_2" value="E" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">最终设计决策</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="radio" name="q5_2" value="F" class="h-4 w-4 text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">设计表达与呈现</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="space-y-3" id="group-q5_3">
+                <label class="block text-slate-700 font-semibold text-sm">3. 基于上一题的选择，您认为 AI 在该领域的局限性主要在于： <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q5_3" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">缺乏对真实物理/社会情境的理解</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q5_3" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">缺乏人类特有的情感与共情能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q5_3" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">无法进行深度的文化与价值判断</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q5_3" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">算法生成容易导致方案同质化/趋同</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q5_3" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">容易产生“幻觉”或提供错误技术信息</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q5_3" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">过度依赖会削弱设计者自身的独立思考</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q5_3" value="G" onclick="toggleOtherInput('q5_3_other', this.checked)" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">其他（请注明）</span>
+                    </label>
+                </div>
+                <div id="q5_3_other_container" class="hidden mt-2">
+                    <input type="text" id="q5_3_other" name="q5_3_other" placeholder="请注明其他局限性原因" class="w-full bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-brand-500 outline-none">
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 6: AI时代设计者能力认知 -->
+        <div id="step-6" class="step-transition hidden bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8 space-y-6">
+            <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center pb-3 border-b border-slate-100">
+                    <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 border border-brand-100 flex items-center justify-center mr-3 font-semibold text-sm">06</span>
+                    第六部分：AI时代设计者能力认知
+                </h2>
+                <p class="mt-2 text-xs text-slate-400">展望未来，请评估在人机分工日益紧密的时代，教育和个人能力转型的方向（限选题已自动锁定上限）。</p>
+            </div>
+
+            <!-- Q1 -->
+            <div class="space-y-3" id="group-q6_1">
+                <label class="block text-slate-700 font-semibold text-sm">1. 您认为以下哪些能力最难被 AI 替代？<span class="text-brand-600 font-medium">（最多选择3项）</span> <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 checkbox-limit-group" data-max="3" data-name="q6_1">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">同理心与用户需求理解</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">核心问题发现与提炼能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">独立思考与批判性思维</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">核心创意与前沿想象力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">审美判断与艺术品味</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">跨领域沟通与协同协作</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">综合设计决策能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_1" value="H" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">社会责任与设计伦理判断</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q6_1" value="I" onclick="toggleOtherInput('q6_1_other', this.checked)" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">其他（请注明）</span>
+                    </label>
+                </div>
+                <div id="q6_1_other_container" class="hidden mt-2">
+                    <input type="text" id="q6_1_other" name="q6_1_other" placeholder="请注明其他能力" class="w-full bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-brand-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="space-y-3" id="group-q6_2">
+                <label class="block text-slate-700 font-semibold text-sm">2. 在 AI 时代，您认为未来的设计教育最应该培养什么能力？<span class="text-brand-600 font-medium">（最多选择3项）</span> <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 checkbox-limit-group" data-max="3" data-name="q6_2">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">用户研究与需求洞察能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">批判性思维与独立审视能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="C" class="h-4 w-4 rounded text-brand-6006 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">跨界创新与多维构思能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">复杂情境下的设计决策能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">艺术审美与品味引导能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">系统整合与项目推进能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">敏捷的 AI 协同与工具驾驭能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_2" value="H" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">终身学习与自我迭代能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q6_2" value="I" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">社会责任与伦理评判能力</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="space-y-3" id="group-q6_3">
+                <label class="block text-slate-700 font-semibold text-sm">3. 如果重新完成本项目，您最希望 AI 在哪个环节给您更深度的帮助？<span class="text-brand-600 font-medium">（最多选择3项）</span> <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 checkbox-limit-group" data-max="3" data-name="q6_3">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_3" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">前期信息收集与案例参考分析</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_3" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">用户调研数据分析与需求提炼</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_3" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">概念阶段的创意生成与多方案发散</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_3" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">方案深化阶段的功能与空间关系推演</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_3" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">表现阶段的视觉效果图与多媒体视频生成</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_3" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">汇报阶段的 PPT、展板排版与文本表达</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_3" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">方案后期的评价、排查与优化建议</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q6_3" value="H" onclick="toggleOtherInput('q6_3_other', this.checked)" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">其他（请注明）</span>
+                    </label>
+                </div>
+                <div id="q6_3_other_container" class="hidden mt-2">
+                    <input type="text" id="q6_3_other" name="q6_3_other" placeholder="请注明其他期望的帮助" class="w-full bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:border-brand-500 outline-none">
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="space-y-3" id="group-q6_4">
+                <label class="block text-slate-700 font-semibold text-sm">4. 如果重新完成本项目，您最希望自己在哪个方面提升个人能力？<span class="text-brand-600 font-medium">（最多选择3项）</span> <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 checkbox-limit-group" data-max="3" data-name="q6_4">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_4" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">前期调研：场地观察与用户研究能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_4" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">概念构思：核心问题发现与创意思考能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_4" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">方案深化：空间组织、尺度拿捏与设计落地能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_4" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">成果表达：高端视觉呈现与审美把控能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_4" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">项目管理：时间管理、团队沟通与推进能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_4" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">人机协同：更精准地调教和驾驭 AI 的能力</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q6_4" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">综合决策：关键节点的判断与设计选择能力</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="space-y-3" id="group-q6_5">
+                <label class="block text-slate-700 font-semibold text-sm">5. 您认为以下哪些工作最应该由设计师主导完成？<span class="text-brand-600 font-medium">（最多选择3项）</span> <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 checkbox-limit-group" data-max="3" data-name="q6_5">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">用户访谈</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">问题发现</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">设计定位</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">创意生成</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">设计决策</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">方案优化</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">设计表达</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_5" value="H" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">用户反馈分析</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q6_5" value="I" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">项目管理</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="space-y-3" id="group-q6_6">
+                <label class="block text-slate-700 font-semibold text-sm">6. 您认为以下哪些工作最适合由 AI 协助完成？<span class="text-brand-600 font-medium">（最多选择3项）</span> <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 checkbox-limit-group" data-max="3" data-name="q6_6">
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_6" value="A" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">信息收集</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_6" value="B" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">案例整理</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_6" value="C" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">创意发散</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_6" value="D" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">方案推演</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_6" value="E" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">设计评价</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_6" value="F" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">效果图生成</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center transition-all">
+                        <input type="checkbox" name="q6_6" value="G" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">视频制作</span>
+                    </label>
+                    <label class="border border-slate-200 bg-white hover:border-brand-500 hover:bg-slate-50/50 rounded-xl p-3.5 cursor-pointer flex items-center sm:col-span-2 transition-all">
+                        <input type="checkbox" name="q6_6" value="H" class="h-4 w-4 rounded text-brand-600 border-slate-300">
+                        <span class="ml-3 text-sm text-slate-700">PPT排版</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUTTONS CONTAINER -->
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button type="button" id="prev-btn" onclick="navigateStep(-1)" class="px-6 py-3 border border-slate-200 text-slate-500 rounded-xl hover:bg-slate-50 hover:text-slate-700 transition-all font-semibold text-sm hidden">
+                <i class="fa-solid fa-arrow-left mr-2"></i> 上一步
+            </button>
+            <div class="flex-grow"></div>
+            <button type="button" id="next-btn" onclick="navigateStep(1)" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl shadow-lg shadow-brand-500/10 transition-all font-semibold text-sm">
+                下一步 <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </form>
+
+    <!-- SUBMISSION REPORT PANEL -->
+    <div id="report-panel" class="hidden bg-white rounded-2xl border border-slate-100 shadow-xl p-6 sm:p-8 space-y-6">
+        <div class="text-center py-6">
+            <div class="w-16 h-16 bg-emerald-50 text-emerald-500 border border-emerald-100 rounded-full flex items-center justify-center mx-auto text-2xl mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">问卷提交成功！</h2>
+            <p class="mt-2 text-sm text-slate-500">基于您的真实问卷作答，系统已经实时演算出您的人机协同画像：</p>
+        </div>
+
+        <!-- Personality Archetype Card -->
+        <div id="archetype-card" class="bg-gradient-to-br from-brand-50/50 to-indigo-50/50 rounded-2xl border border-brand-100 p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -right-8 -bottom-8 text-brand-200 opacity-20 text-9xl pointer-events-none">
+                <i id="archetype-bg-icon" class="fa-solid fa-palette"></i>
+            </div>
+            <div class="relative z-10 space-y-4">
+                <span class="text-xs font-bold text-brand-600 bg-brand-100 px-3 py-1 rounded-full uppercase tracking-wider">
+                    您的AI协同设计师画像
+                </span>
+                <h3 id="archetype-title" class="text-2xl font-bold text-indigo-950 flex items-center gap-3">
+                    设计师类型
+                </h3>
+                <p id="archetype-desc" class="text-sm text-slate-600 leading-relaxed">
+                    描述内容。
+                </p>
+                
+                <div class="border-t border-slate-200/50 pt-4 space-y-3">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider">您的关键协同指标</h4>
+                    <div class="space-y-2">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                                <span>AI协作效能感 (Efficiency Power)</span>
+                                <span id="score-efficiency">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                                <div id="bar-efficiency" class="bg-brand-600 h-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                                <span>人类创意主导权 (Human Creative Ownership)</span>
+                                <span id="score-control">70%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                                <div id="bar-control" class="bg-emerald-500 h-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggestion & Actions -->
+        <div class="space-y-4">
+            <div class="bg-slate-50 rounded-xl border border-slate-100 p-4">
+                <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                    给您的专业进化建议
+                </h4>
+                <p id="archetype-suggestion" class="text-xs text-slate-600 leading-relaxed">
+                    进化建议。
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="exportData()" class="flex-1 px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl shadow-lg shadow-brand-500/10 transition-all font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i> 导出我的作答JSON
+                </button>
+                <button type="button" onclick="copyCsvToClipboard()" class="flex-1 px-6 py-3 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl transition-all font-semibold text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> 复制为SPSS行数据
+                </button>
+                <button type="button" onclick="resetSurvey()" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition-all font-semibold text-sm">
+                    重新填写
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="py-6 border-t border-slate-100 text-center text-xs text-slate-400">
+    <p>© 2026 艺术与设计教学研究课题组. 问卷结果仅作匿名学术研究使用.</p>
+</footer>
+
+<!-- LOGIC SCRIPT -->
+<script>
+    // Form Configuration & State
+    let currentStep = 1;
+    const totalSteps = 6;
+    const stepTitles = [
+        "第一部分：基本信息",
+        "第二部分：AI 参与 design 过程",
+        "第三部分：人机协同决策机制",
+        "第四部分：AI协同设计体验",
+        "第五部分：AI适用边界认知",
+        "第六部分：AI时代设计者能力认知"
+    ];
+
+    // Unique Validation Mapping per step
+    const step2Names = ['q2_1', 'q2_2', 'q2_3', 'q2_4', 'q2_5', 'q2_6', 'q2_7', 'q2_8'];
+    const step4Names = ['q4_1', 'q4_2', 'q4_3', 'q4_4', 'q4_5', 'q4_6', 'q4_7', 'q4_8', 'q4_9', 'q4_10'];
+
+    window.onload = function() {
+        initCheckboxLimitGroups();
+    };
+
+    // CUSTOM TOAST MESSAGE SYSTEM
+    function showToast(message, type = 'error') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `flex items-center p-4 rounded-xl border shadow-lg transition-all transform translate-y-2 opacity-0 duration-300 pointer-events-auto max-w-sm ${
+            type === 'success' 
+                ? 'bg-emerald-50 border-emerald-100 text-emerald-800' 
+                : 'bg-red-50 border-red-100 text-red-800'
+        }`;
+        
+        const icon = type === 'success' 
+            ? '<i class="fa-solid fa-circle-check text-emerald-500 mr-3 text-lg"></i>' 
+            : '<i class="fa-solid fa-circle-exclamation text-red-500 mr-3 text-lg"></i>';
+        
+        toast.innerHTML = `${icon}<span class="text-xs font-semibold">${message}</span>`;
+        container.appendChild(toast);
+        
+        // Trigger animation
+        setTimeout(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+        }, 50);
+
+        // Hide and remove after 4.5s
+        setTimeout(() => {
+            toast.classList.add('translate-y-2', 'opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 4500);
+    }
+
+    // Toggle visibility of conditional text fields
+    function toggleOtherInput(id, show) {
+        const container = document.getElementById(`${id}_container`);
+        const input = document.getElementById(id);
+        if (show) {
+            container.classList.remove('hidden');
+            input.required = true;
+            input.focus();
+        } else {
+            container.classList.add('hidden');
+            input.required = false;
+            input.value = "";
+        }
+    }
+
+    // Handles conditional question 5 rendering in Step 3 based on selection
+    function handleQ4Selection(radio) {
+        const wrapper = document.getElementById('q3_5_wrapper');
+        const otherContainer = document.getElementById('q3_4_other_container');
+        const otherInput = document.getElementById('q3_4_other');
+
+        // Toggle 'Other' input
+        if (radio.value === 'G') {
+            otherContainer.classList.remove('hidden');
+            otherInput.required = true;
+            otherInput.focus();
+        } else {
+            otherContainer.classList.add('hidden');
+            otherInput.required = false;
+            otherInput.value = "";
+        }
+
+        // Toggle follow-up question Q5
+        if (radio.value === 'C') {
+            wrapper.classList.remove('hidden');
+            wrapper.classList.add('block');
+        } else {
+            wrapper.classList.add('hidden');
+            wrapper.classList.remove('block');
+            // Uncheck all Q5 checkboxes
+            document.querySelectorAll('input[name="q3_5"]').forEach(cb => cb.checked = false);
+        }
+    }
+
+    // Multiselect lock after limit reached in Step 6 (Q1, Q2, Q3, Q4, Q5, Q6)
+    function initCheckboxLimitGroups() {
+        const groups = document.querySelectorAll('.checkbox-limit-group');
+        groups.forEach(group => {
+            const max = parseInt(group.getAttribute('data-max'), 10);
+            const name = group.getAttribute('data-name');
+            const checkboxes = group.querySelectorAll(`input[name="${name}"]`);
+            
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const checkedCount = group.querySelectorAll(`input[name="${name}"]:checked`).length;
+                    if (checkedCount >= max) {
+                        checkboxes.forEach(item => {
+                            if (!item.checked) {
+                                item.disabled = true;
+                                item.parentElement.classList.add('opacity-40', 'cursor-not-allowed');
+                            }
+                        });
+                    } else {
+                        checkboxes.forEach(item => {
+                            item.disabled = false;
+                            item.parentElement.classList.remove('opacity-40', 'cursor-not-allowed');
+                        });
+                    }
+                });
+            });
+        });
+    }
+
+    // STEP VALIDATION - ROBUST ALGORITHM FOR EACH STEP
+    function validateStep(step) {
+        let isValid = true;
+        let firstErrorElement = null;
+
+        function markInvalid(containerId, isError) {
+            const container = document.getElementById(containerId);
+            if (container) {
+                if (isError) {
+                    container.classList.add('border-red-300', 'bg-red-50/20');
+                    container.classList.remove('border-slate-200', 'border-slate-100');
+                } else {
+                    container.classList.remove('border-red-300', 'bg-red-50/20');
+                    container.classList.add('border-slate-100');
+                }
+            }
+        }
+
+        if (step === 1) {
+            // Q1
+            const q1_val = document.querySelector('input[name="q1_1"]:checked');
+            if (!q1_val) {
+                isValid = false;
+                markInvalid('group-q1_1', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q1_1');
+            } else {
+                markInvalid('group-q1_1', false);
+                if (q1_val.value === 'E') {
+                    const otherText = document.getElementById('q1_1_other');
+                    if (!otherText.value.trim()) {
+                        isValid = false;
+                        otherText.classList.add('border-red-400', 'bg-red-50');
+                        if (!firstErrorElement) firstErrorElement = otherText;
+                    } else {
+                        otherText.classList.remove('border-red-400', 'bg-red-50');
+                    }
+                }
+            }
+
+            // Q2
+            const q2_val = document.querySelector('input[name="q1_2"]:checked');
+            if (!q2_val) {
+                isValid = false;
+                markInvalid('group-q1_2', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q1_2');
+            } else {
+                markInvalid('group-q1_2', false);
+            }
+
+            // Q3
+            const q3_val = document.querySelectorAll('input[name="q1_3"]:checked');
+            if (q3_val.length === 0) {
+                isValid = false;
+                markInvalid('group-q1_3', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q1_3');
+            } else {
+                markInvalid('group-q1_3', false);
+                const otherChecked = Array.from(q3_val).some(cb => cb.value === 'I');
+                if (otherChecked) {
+                    const otherText = document.getElementById('q1_3_other');
+                    if (!otherText.value.trim()) {
+                        isValid = false;
+                        otherText.classList.add('border-red-400', 'bg-red-50');
+                        if (!firstErrorElement) firstErrorElement = otherText;
+                    } else {
+                        otherText.classList.remove('border-red-400', 'bg-red-50');
+                    }
+                }
+            }
+        }
+
+        else if (step === 2) {
+            // Ensure all matrix single radio questions are completed
+            step2Names.forEach(name => {
+                const rowVal = document.querySelector(`input[name="${name}"]:checked`);
+                const tr = document.getElementById(`row-${name}`);
+                if (!rowVal) {
+                    isValid = false;
+                    if (tr) tr.classList.add('bg-red-50', 'border-l-4', 'border-l-red-500');
+                    if (!firstErrorElement) firstErrorElement = tr;
+                } else {
+                    if (tr) tr.classList.remove('bg-red-50', 'border-l-4', 'border-l-red-500');
+                }
+            });
+        }
+
+        else if (step === 3) {
+            // Q1
+            const q3_1 = document.querySelector('input[name="q3_1"]:checked');
+            if (!q3_1) {
+                isValid = false;
+                markInvalid('group-q3_1', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q3_1');
+            } else {
+                markInvalid('group-q3_1', false);
+                if (q3_1.value === 'G') {
+                    const otherText = document.getElementById('q3_1_other');
+                    if (!otherText.value.trim()) {
+                        isValid = false;
+                        otherText.classList.add('border-red-400', 'bg-red-50');
+                        if (!firstErrorElement) firstErrorElement = otherText;
+                    } else {
+                        otherText.classList.remove('border-red-400', 'bg-red-50');
+                    }
+                }
+            }
+
+            // Q2
+            if (!document.querySelector('input[name="q3_2"]:checked')) {
+                isValid = false;
+                markInvalid('group-q3_2', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q3_2');
+            } else {
+                markInvalid('group-q3_2', false);
+            }
+
+            // Q3
+            if (!document.querySelector('input[name="q3_3"]:checked')) {
+                isValid = false;
+                markInvalid('group-q3_3', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q3_3');
+            } else {
+                markInvalid('group-q3_3', false);
+            }
+
+            // Q4
+            const q3_4 = document.querySelector('input[name="q3_4"]:checked');
+            if (!q3_4) {
+                isValid = false;
+                markInvalid('group-q3_4', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q3_4');
+            } else {
+                markInvalid('group-q3_4', false);
+                if (q3_4.value === 'G') {
+                    const otherText = document.getElementById('q3_4_other');
+                    if (!otherText.value.trim()) {
+                        isValid = false;
+                        otherText.classList.add('border-red-400', 'bg-red-50');
+                        if (!firstErrorElement) firstErrorElement = otherText;
+                    } else {
+                        otherText.classList.remove('border-red-400', 'bg-red-50');
+                    }
+                }
+            }
+
+            // Q5 (Only if Q4_C is selected)
+            if (q3_4 && q3_4.value === 'C') {
+                const q3_5_checked = document.querySelectorAll('input[name="q3_5"]:checked');
+                if (q3_5_checked.length === 0) {
+                    isValid = false;
+                    const wrapper = document.getElementById('q3_5_wrapper');
+                    wrapper.classList.add('border-red-500', 'bg-red-50/10');
+                    if (!firstErrorElement) firstErrorElement = wrapper;
+                } else {
+                    document.getElementById('q3_5_wrapper').classList.remove('border-red-500', 'bg-red-50/10');
+                }
+            }
+        }
+
+        else if (step === 4) {
+            // Ensure all matrix rows are completed
+            step4Names.forEach(name => {
+                const rowVal = document.querySelector(`input[name="${name}"]:checked`);
+                const tr = document.getElementById(`row-${name}`);
+                if (!rowVal) {
+                    isValid = false;
+                    if (tr) tr.classList.add('bg-red-50', 'border-l-4', 'border-l-red-500');
+                    if (!firstErrorElement) firstErrorElement = tr;
+                } else {
+                    if (tr) tr.classList.remove('bg-red-50', 'border-l-4', 'border-l-red-500');
+                }
+            });
+        }
+
+        else if (step === 5) {
+            // Q1
+            if (!document.querySelector('input[name="q5_1"]:checked')) {
+                isValid = false;
+                markInvalid('group-q5_1', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q5_1');
+            } else {
+                markInvalid('group-q5_1', false);
+            }
+
+            // Q2
+            if (!document.querySelector('input[name="q5_2"]:checked')) {
+                isValid = false;
+                markInvalid('group-q5_2', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q5_2');
+            } else {
+                markInvalid('group-q5_2', false);
+            }
+
+            // Q3
+            const q5_3_checked = document.querySelectorAll('input[name="q5_3"]:checked');
+            if (q5_3_checked.length === 0) {
+                isValid = false;
+                markInvalid('group-q5_3', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q5_3');
+            } else {
+                markInvalid('group-q5_3', false);
+                const otherChecked = Array.from(q5_3_checked).some(cb => cb.value === 'G');
+                if (otherChecked) {
+                    const otherText = document.getElementById('q5_3_other');
+                    if (!otherText.value.trim()) {
+                        isValid = false;
+                        otherText.classList.add('border-red-400', 'bg-red-50');
+                        if (!firstErrorElement) firstErrorElement = otherText;
+                    } else {
+                        otherText.classList.remove('border-red-400', 'bg-red-50');
+                    }
+                }
+            }
+        }
+
+        else if (step === 6) {
+            // Q1 (Max 3)
+            const q6_1_len = document.querySelectorAll('input[name="q6_1"]:checked').length;
+            if (q6_1_len === 0 || q6_1_len > 3) {
+                isValid = false;
+                markInvalid('group-q6_1', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q6_1');
+            } else {
+                markInvalid('group-q6_1', false);
+                const otherChecked = document.querySelector('input[name="q6_1"][value="I"]').checked;
+                if (otherChecked) {
+                    const otherText = document.getElementById('q6_1_other');
+                    if (!otherText.value.trim()) {
+                        isValid = false;
+                        otherText.classList.add('border-red-400', 'bg-red-50');
+                        if (!firstErrorElement) firstErrorElement = otherText;
+                    } else {
+                        otherText.classList.remove('border-red-400', 'bg-red-50');
+                    }
+                }
+            }
+
+            // Q2 (Max 3)
+            const q6_2_len = document.querySelectorAll('input[name="q6_2"]:checked').length;
+            if (q6_2_len === 0 || q6_2_len > 3) {
+                isValid = false;
+                markInvalid('group-q6_2', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q6_2');
+            } else {
+                markInvalid('group-q6_2', false);
+            }
+
+            // Q3 (Max 3)
+            const q6_3_len = document.querySelectorAll('input[name="q6_3"]:checked').length;
+            if (q6_3_len === 0 || q6_3_len > 3) {
+                isValid = false;
+                markInvalid('group-q6_3', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q6_3');
+            } else {
+                markInvalid('group-q6_3', false);
+                const otherChecked = document.querySelector('input[name="q6_3"][value="H"]').checked;
+                if (otherChecked) {
+                    const otherText = document.getElementById('q6_3_other');
+                    if (!otherText.value.trim()) {
+                        isValid = false;
+                        otherText.classList.add('border-red-400', 'bg-red-50');
+                        if (!firstErrorElement) firstErrorElement = otherText;
+                    } else {
+                        otherText.classList.remove('border-red-400', 'bg-red-50');
+                    }
+                }
+            }
+
+            // Q4 (Max 3)
+            const q6_4_len = document.querySelectorAll('input[name="q6_4"]:checked').length;
+            if (q6_4_len === 0 || q6_4_len > 3) {
+                isValid = false;
+                markInvalid('group-q6_4', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q6_4');
+            } else {
+                markInvalid('group-q6_4', false);
+            }
+
+            // Q5 (Max 3)
+            const q6_5_len = document.querySelectorAll('input[name="q6_5"]:checked').length;
+            if (q6_5_len === 0 || q6_5_len > 3) {
+                isValid = false;
+                markInvalid('group-q6_5', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q6_5');
+            } else {
+                markInvalid('group-q6_5', false);
+            }
+
+            // Q6 (Max 3)
+            const q6_6_len = document.querySelectorAll('input[name="q6_6"]:checked').length;
+            if (q6_6_len === 0 || q6_6_len > 3) {
+                isValid = false;
+                markInvalid('group-q6_6', true);
+                if (!firstErrorElement) firstErrorElement = document.getElementById('group-q6_6');
+            } else {
+                markInvalid('group-q6_6', false);
+            }
+        }
+
+        if (!isValid && firstErrorElement) {
+            firstErrorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast("本页还有未完成或格式错误的必填项，请检查并完善。");
+        }
+
+        return isValid;
+    }
+
+    // STEP NAVIGATION
+    function navigateStep(direction) {
+        if (direction === 1 && !validateStep(currentStep)) {
+            return; // Prevent forward navigation if step validation fails
+        }
+
+        // Perform Transition animation out
+        const activeStepEl = document.getElementById(`step-${currentStep}`);
+        activeStepEl.classList.add('opacity-0', 'scale-95');
+        
+        setTimeout(() => {
+            activeStepEl.classList.add('hidden');
+            activeStepEl.classList.remove('opacity-0', 'scale-95');
+            
+            // Update Step state
+            currentStep += direction;
+
+            if (currentStep > totalSteps) {
+                // Complete and submit!
+                showReport();
+                return;
+            }
+
+            const nextStepEl = document.getElementById(`step-${currentStep}`);
+            nextStepEl.classList.remove('hidden');
+            nextStepEl.classList.add('opacity-0', 'scale-95');
+            
+            setTimeout(() => {
+                nextStepEl.classList.remove('opacity-0', 'scale-95');
+            }, 50);
+
+            updateProgressBar();
+        }, 150);
+    }
+
+    // PROGRESS BAR CONTROLLER
+    function updateProgressBar() {
+        const badge = document.getElementById('step-badge');
+        const title = document.getElementById('step-title');
+        const indicator = document.getElementById('progress-indicator');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        badge.innerText = `步骤 ${currentStep} / ${totalSteps}`;
+        title.innerText = stepTitles[currentStep - 1];
+        
+        const progressPct = (currentStep / totalSteps) * 100;
+        indicator.style.width = `${progressPct}%`;
+
+        if (currentStep === 1) {
+            prevBtn.classList.add('hidden');
+        } else {
+            prevBtn.classList.remove('hidden');
+        }
+
+        if (currentStep === totalSteps) {
+            nextBtn.innerHTML = '提交问卷 <i class="fa-solid fa-paper-plane ml-2"></i>';
+            nextBtn.className = "px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-lg shadow-emerald-500/10 transition-all font-semibold text-sm";
+        } else {
+            nextBtn.innerHTML = '下一步 <i class="fa-solid fa-arrow-right ml-2"></i>';
+            nextBtn.className = "px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl shadow-lg shadow-brand-500/10 transition-all font-semibold text-sm";
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // CALCULATE PERSONALITY & GENERATE REPORT
+    function showReport() {
+        document.getElementById('survey-form').classList.add('hidden');
+        document.getElementById('progress-wrapper').classList.add('hidden');
+        
+        const reportPanel = document.getElementById('report-panel');
+        reportPanel.classList.remove('hidden');
+        reportPanel.scrollIntoView({ behavior: 'smooth' });
+
+        // Fetch Score Values (Based on user selections)
+        // 1. Efficiency Weight: Q4_1 (efficiency), Q4_2 (possibility), q4_10 (表达>设计)
+        const q4_1 = parseInt(document.querySelector('input[name="q4_1"]:checked').value, 10);
+        const q4_2 = parseInt(document.querySelector('input[name="q4_2"]:checked').value, 10);
+        const q4_10 = parseInt(document.querySelector('input[name="q4_10"]:checked').value, 10);
+        const effScore = Math.round(((q4_1 + q4_2 + q4_10) / 15) * 100);
+
+        // 2. Control/Human Ownership Weight: Reverse of q4_7 (decreased independent thinking), q4_8 (rely on answer)
+        const q4_7 = parseInt(document.querySelector('input[name="q4_7"]:checked').value, 10);
+        const q4_8 = parseInt(document.querySelector('input[name="q4_8"]:checked').value, 10);
+        const revQ4_7 = 6 - q4_7;
+        const revQ4_8 = 6 - q4_8;
+        const controlScore = Math.round(((revQ4_7 + revQ4_8) / 10) * 100);
+
+        // Calculate metrics UI
+        document.getElementById('score-efficiency').innerText = `${effScore}%`;
+        document.getElementById('bar-efficiency').style.width = `${effScore}%`;
+        document.getElementById('score-control').innerText = `${controlScore}%`;
+        document.getElementById('bar-control').style.width = `${controlScore}%`;
+
+        // Categorize personality archetype
+        let archetype = "";
+        let description = "";
+        let suggestion = "";
+        let icon = "fa-wand-magic-sparkles";
+
+        if (effScore >= 65 && controlScore >= 65) {
+            archetype = "🏆 无缝共生先锋 (Seamless Co-creation Pioneer)";
+            icon = "fa-rocket";
+            description = "您展现出极高的人机协同融洽度。您不仅能够高效、自如地调度各种生成式AI工具为创意发散与方案成果表达提速，同时也十分清晰地将最核心的设计审美、批判性思维和人文关怀掌握在自己手中，将AI视作一位不知疲倦、灵感澎湃的联合创意合伙人。";
+            suggestion = "建议多探索一些大模型协同的高级范式（如基于本地知识库构建、LoRA微调自主画风等），在保持主导性的同时挑战更高精密度的协同设计任务。";
+        } else if (effScore < 65 && controlScore >= 65) {
+            archetype = "🎨 人本创意坚守者 (Humanist Creative Guardian)";
+            icon = "fa-palette";
+            description = "在算法风暴中，您坚定地守望着设计师的创作灵魂。您认为真切的情感共鸣、深度的同理心、现场观察的直觉以及终极的设计决策权才是无可替代的创作红线。AI对您而言更多扮演着纯粹的前期信息打杂、重复性体力搬砖助理角色。";
+            suggestion = "适当拥抱新技术。可以尝试在一些低风险的概念生成阶段、多方案脑暴中给AI更大的自由度，或许能帮助您以更短的路径发现本不容易被直觉触碰到的创意边缘。";
+        } else if (effScore >= 65 && controlScore < 65) {
+            archetype = "⚡ 效能至上实用派 (Efficiency-First Pragmatist)";
+            icon = "fa-bolt";
+            description = "您是一个不折不扣的技术效能拥护者。您善于精准调度海量的AI应用解决当下棘手的工程技术和渲染排版问题。在短时间内，您能够借助AI产出极其可观的渲染成果和排版展板，这让您在效率和形式呈现上表现不凡，但需警惕过度委托决策权带来的思维钝化。";
+            suggestion = "警惕方案的同质化倾向。在设计前期的概念定义、核心立意和人文考量阶段，建议闭关AI工具数天，通过亲身体察、纸笔画草图或头脑风暴的形式恢复创作直觉。";
+        } else {
+            archetype = "🛡️ 审慎求真探索者 (Prudent Truth-seeking Explorer)";
+            icon = "fa-shield-halved";
+            description = "面对铺天盖地的生成式AI，您依然保持着极度清醒且严谨的审慎态度。您关注技术带来的“知识幻觉”以及潜在的伦理同质化风险，在协同中习惯于多次比对、反复校验，不轻易向算法妥协。但在一定程度上，稍高的心理防备也减缓了技术红利对创作链条的重塑速度。";
+            suggestion = "不妨将AI工具当成“沙盒实验室”。在不受限制的废稿概念实验中体验纯粹的人机互动，从而逐步建立一种健康的、高安全边界的新型协作默契。";
+        }
+
+        document.getElementById('archetype-title').innerHTML = `<i class="fa-solid ${icon} text-brand-600"></i> ${archetype}`;
+        document.getElementById('archetype-bg-icon').className = `fa-solid ${icon}`;
+        document.getElementById('archetype-desc').innerText = description;
+        document.getElementById('archetype-suggestion').innerText = suggestion;
+
+        showToast("您的个性化设计师画像报告已生成！", "success");
+    }
+
+    // EXPORT TO JSON FILE FOR RESEARCHERS
+    function getCollectedData() {
+        const formData = new FormData(document.getElementById('survey-form'));
+        const dataObj = {};
+        for (let [key, val] of formData.entries()) {
+            if (dataObj[key]) {
+                if (Array.isArray(dataObj[key])) {
+                    dataObj[key].push(val);
+                } else {
+                    dataObj[key] = [dataObj[key], val];
+                }
+            } else {
+                dataObj[key] = val;
+            }
+        }
+        return dataObj;
+    }
+
+    function exportData() {
+        const data = getCollectedData();
+        const jsonStr = JSON.stringify(data, null, 4);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AI_Survey_Result_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("数据成功导出为 JSON 文件！", "success");
+    }
+
+    // EXPORT TO SPSS/CSV STRING TO CLIPBOARD
+    function copyCsvToClipboard() {
+        const data = getCollectedData();
+        let rowHeaders = [];
+        let rowValues = [];
+        
+        for (let [key, val] of Object.entries(data)) {
+            rowHeaders.push(key);
+            if (Array.isArray(val)) {
+                rowValues.push(`"${val.join(',')}"`);
+            } else {
+                rowValues.push(`"${val}"`);
+            }
+        }
+
+        const csvString = `${rowHeaders.join('\t')}\n${rowValues.join('\t')}`;
+        
+        const textarea = document.createElement('textarea');
+        textarea.value = csvString;
+        textarea.style.position = 'fixed';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            showToast("已成功复制 SPSS Tab分隔行数据，可直接Ctrl+V粘贴至 Excel 或 SPSS 中！", "success");
+        } catch (err) {
+            showToast("复制失败，请重试。");
+        }
+        document.body.removeChild(textarea);
+    }
+
+    // RESET SURVEY
+    function resetSurvey() {
+        document.getElementById('survey-form').reset();
+        // Reset hideable containers
+        document.getElementById('q1_1_other_container').classList.add('hidden');
+        document.getElementById('q1_3_other_container').classList.add('hidden');
+        document.getElementById('q3_1_other_container').classList.add('hidden');
+        document.getElementById('q3_4_other_container').classList.add('hidden');
+        document.getElementById('q3_5_wrapper').classList.add('hidden');
+        document.getElementById('q5_3_other_container').classList.add('hidden');
+        document.getElementById('q6_1_other_container').classList.add('hidden');
+        document.getElementById('q6_3_other_container').classList.add('hidden');
+
+        // Reset Matrix highlights and disabling
+        document.querySelectorAll('tr').forEach(tr => tr.classList.remove('bg-red-50', 'border-l-4', 'border-l-red-500'));
+        document.querySelectorAll('.checkbox-limit-group input').forEach(item => {
+            item.disabled = false;
+            item.parentElement.classList.remove('opacity-40', 'cursor-not-allowed');
+        });
+
+        currentStep = 1;
+        document.getElementById('survey-form').classList.remove('hidden');
+        document.getElementById('progress-wrapper').classList.remove('hidden');
+        document.getElementById('report-panel').classList.add('hidden');
+
+        // Set Step 1 visible and hide others
+        for (let i = 1; i <= totalSteps; i++) {
+            const el = document.getElementById(`step-${i}`);
+            if (i === 1) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+        updateProgressBar();
+        showToast("表单重置成功，可开始重新填答。", "success");
+    }
+</script>
